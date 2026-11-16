@@ -42,6 +42,8 @@
   .input--form { --input-h: var(--input-form-height); --input-px: var(--input-form-padding-x); --input-r: var(--input-form-radius); --input-fg: var(--input-form-fg); --input-bd: var(--input-form-border); }
   .input--pill { --input-h: var(--input-pill-height); --input-px: var(--input-pill-padding-x); --input-r: var(--input-pill-radius); --input-fg: var(--input-pill-fg); --input-bd: var(--input-pill-border); background-color: var(--input-pill-bg); }
 
+  .input--textarea { height: auto; padding-block: var(--space-3); resize: vertical; min-height: calc(var(--input-form-height) * 2.5); }
+
   /* Select: después de .input--* para que el alto del tamaño gane */
   .select { appearance: none; padding-right: var(--space-8); }
   .select--md { --input-h: var(--select-size-md-height); }

@@ -1,4 +1,4 @@
-import { forwardRef, type InputHTMLAttributes, type SelectHTMLAttributes } from "react"
+import { forwardRef, type InputHTMLAttributes, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react"
 import { cn } from "@/lib/utils"
 
 /**
@@ -30,3 +30,10 @@ export const Select = forwardRef<
 >(function Select({ variant = "form", size = "lg", className, ...props }, ref) {
   return <select ref={ref} className={inputClasses(variant, cn("select", selectSizeClass[size], className))} {...props} />
 })
+
+/** Textarea: mismo borde, radio y foco que Input (variante form); alto por `rows`. Clase .input--textarea en input.css. */
+export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement>>(
+  function Textarea({ className, ...props }, ref) {
+    return <textarea ref={ref} className={inputClasses("form", cn("input--textarea", className))} {...props} />
+  },
+)
