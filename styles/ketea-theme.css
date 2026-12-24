@@ -333,6 +333,9 @@
   --font-line-height-6xl: var(--font-line-height-none); /* proporción en lugar de px */
   --size-container: 1280px;
   --font-size-2xs: var(--font-size-xs); /* falta font-size-2xs (10px) */
+  --font-size-hero: 42px; /* falta en Ketea: título del hero en mobile */
+  --font-size-7xl: 80px; /* falta en Ketea: título del hero en desktop */
+  --font-line-height-hero: 1.0; /* falta en Ketea: interlineado del título del hero */
   --button-shape-default: var(--radius-md);
   --color-action-disabled-border: var(--color-neutral-300);
   --color-action-link-fg-active: var(--color-brand-active);
