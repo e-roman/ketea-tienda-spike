@@ -22,14 +22,13 @@
   .product-card__fav.icon-btn { --icon-btn-bg: var(--color-neutral-100); --icon-btn-bg-h: var(--color-surface-muted); }
   .product-card__fav[aria-pressed="true"] > svg { color: var(--color-feedback-error-solid); fill: currentColor; }
 
-  /* "Vista rápida": aparece sobre la foto al pasar el mouse o enfocar con teclado; en pantallas táctiles queda siempre visible */
+  /* "Vista rápida": aparece sobre la foto al pasar el mouse o enfocar con teclado; en pantallas táctiles queda siempre visible, abajo de la foto para no tapar el producto */
   .product-card__quick {
     position: absolute;
-    bottom: var(--space-3);
+    top: 50%;
     left: 50%;
     display: inline-flex;
     align-items: center;
-    gap: var(--space-2);
     padding: var(--space-2) var(--space-4);
     border: var(--border-width-sm) solid var(--color-border-brand);
     border-radius: var(--radius-full);
@@ -41,14 +40,14 @@
     color: var(--color-text-link);
     white-space: nowrap;
     opacity: 0;
-    transform: translate(-50%, var(--space-2));
+    transform: translate(-50%, calc(-50% + var(--space-2)));
     transition-property: opacity, transform;
     transition-duration: var(--duration-base);
     transition-timing-function: var(--easing-standard);
   }
   .product-card:hover .product-card__quick,
-  .product-card__quick:focus-visible { opacity: 1; transform: translate(-50%, 0); }
-  @media (hover: none) { .product-card__quick { opacity: 1; transform: translate(-50%, 0); } }
+  .product-card__quick:focus-visible { opacity: 1; transform: translate(-50%, -50%); }
+  @media (hover: none) { .product-card__quick, .product-card:hover .product-card__quick, .product-card__quick:focus-visible { top: auto; bottom: var(--space-3); opacity: 1; transform: translate(-50%, 0); } }
 
   .product-card__info { display: flex; flex: 1 1 0%; flex-direction: column; gap: var(--space-2); padding: var(--space-4); }
   .product-card__title {
@@ -79,7 +78,6 @@
     .product-card .price__current--md { font-size: var(--font-size-lg); line-height: var(--font-line-height-lg); }
     .product-card .price__previous { font-size: var(--font-size-xs); line-height: var(--font-line-height-xs); }
     .product-card__quick { padding: var(--space-1-5) var(--space-3); font-size: var(--font-size-sm); line-height: var(--font-line-height-sm); }
-    .product-card__quick > svg { width: var(--space-4); height: var(--space-4); }
   }
 
   .product-card--skeleton { overflow: hidden; }

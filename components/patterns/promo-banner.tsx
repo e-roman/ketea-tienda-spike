@@ -26,7 +26,7 @@ export interface PromoBannerProps {
 
 const buttonLook = buttonClasses({
   variant: "outline",
-  size: "sm",
+  size: "md",
 })
 const ctaClasses = cn(buttonLook, "promo-banner__cta")
 

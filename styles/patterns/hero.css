@@ -31,5 +31,6 @@
   .hero__text { max-width: calc(var(--space-56) * 2); margin-bottom: var(--space-8); font-size: var(--font-size-md); line-height: var(--font-line-height-lg); color: var(--color-alpha-white-90); }
   @media (min-width: 768px) { .hero__text { font-size: var(--font-size-lg); } }
   @media (min-width: 1024px) { .hero__title { font-size: var(--font-size-7xl); line-height: var(--font-line-height-hero); } }
+  .hero__cta { padding-inline: var(--space-8); }
   .hero__dots { position: absolute; bottom: var(--space-6); left: 50%; display: flex; transform: translateX(-50%); }
 }

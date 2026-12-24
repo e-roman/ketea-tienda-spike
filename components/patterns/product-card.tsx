@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { Eye, Heart } from "lucide-react"
+import { Heart } from "lucide-react"
 import { useFavorites } from "@/lib/favorites-context"
 import { useQuickView } from "@/lib/quick-view-context"
 import type { Product } from "@/lib/products"
@@ -49,7 +49,6 @@ export default function ProductCard({ product, titleAs: Title = "h3" }: { produc
         </button>
 
         <button type="button" onClick={() => openQuickView(product)} className="product-card__quick">
-          <Eye className="icon-md" aria-hidden="true" />
           Vista rápida
         </button>
       </div>

@@ -55,7 +55,7 @@ export default function Hero() {
             <span className="nowrap">y envío gratis.</span>
           </p>
           <div className="hero__actions">
-            <Link href="/productos" className={buttonClasses({ shape: "pill" })}>
+            <Link href="/productos" className={buttonClasses({ shape: "pill", className: "hero__cta" })}>
               Ver todos los productos
             </Link>
             {/* CTA secundario (desactivado): Link a /como-comprar con buttonClasses, variante outline-inverse y shape pill */}
