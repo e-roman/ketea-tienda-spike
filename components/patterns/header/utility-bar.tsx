@@ -11,7 +11,7 @@ export function UtilityBar({ hiddenOnMobile = false }: { hiddenOnMobile?: boolea
     <section aria-label="Envíos y contacto" className={cn("utility-bar", hiddenOnMobile && "hidden md:block")}>
       <div className="utility-bar__inner max-w-7xl mx-auto px-4 md:px-6">
         <p className="utility-bar__message">
-          Hasta 12 cuotas sin interés y hasta 50% OFF en productos seleccionados.{" "}
+          Hasta 12 cuotas sin interés y hasta 50% OFF<span className="hidden md:inline"> en productos seleccionados</span>.{" "}
           <Link href="/productos?nav=ofertas" className="utility-link">
             Ver productos
           </Link>
