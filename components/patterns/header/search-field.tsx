@@ -27,7 +27,7 @@ interface SearchFieldProps {
 export function SearchField({ variant, value, onChange, onFocus, onKeyDown, onClear, onSubmit, wrapRef, children }: SearchFieldProps) {
   const hasQuery = value.length > 0
   const clearBtn = (
-    <button type="button" onClick={onClear} aria-label="Limpiar búsqueda" className={iconButtonClasses({ variant: "subtle", size: "sm", className: "search-field__action search-field__clear" })}>
+    <button type="button" onClick={onClear} aria-label="Limpiar búsqueda" className={iconButtonClasses({ size: "sm", className: "search-field__action search-field__clear" })}>
       <X className={variant === "mobile" ? "icon-xs" : "icon-sm"} />
     </button>
   )
