@@ -3,8 +3,7 @@
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { usePathname, useRouter } from "next/navigation"
-import { Heart, ShoppingCart, Menu, User } from "lucide-react"
-import { toast } from "sonner"
+import { ArrowLeft, Heart, ShoppingCart, Menu, User } from "lucide-react"
 import { useCart } from "@/lib/cart-context"
 import { useFavorites } from "@/lib/favorites-context"
 import { useAuth } from "@/lib/auth-context"
@@ -28,7 +27,7 @@ import { Logo } from "@/components/ui/logo"
  * components/patterns/header/*. Estilos en styles/patterns/header.css y styles/components/nav.css.
  */
 export default function Nav() {
-  const { totalItems, openCart, add } = useCart()
+  const { totalItems, openCart } = useCart()
   const { ids: favoriteIds } = useFavorites()
   const { user } = useAuth()
   const router = useRouter()
@@ -41,21 +40,10 @@ export default function Nav() {
   const [query, setQuery] = useState("")
   const [searchOpen, setSearchOpen] = useState(false)
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
-  const [addingId, setAddingId] = useState<string | null>(null)
   const searchWrapRef = useRef<HTMLDivElement>(null)
   const mobileSearchWrapRef = useRef<HTMLDivElement>(null)
 
   const results = searchProducts(query, 6)
-
-  function handleQuickAdd(product: Parameters<typeof add>[0]) {
-    if (addingId) return
-    setAddingId(product.id)
-    setTimeout(() => {
-      add(product)
-      toast.success(`${product.shortName} agregado al carrito`)
-      setAddingId(null)
-    }, 500)
-  }
 
   function closeMobileMenu() {
     setMobileOpen(false)
@@ -73,6 +61,19 @@ export default function Nav() {
     document.addEventListener("mousedown", onClickOutside)
     return () => document.removeEventListener("mousedown", onClickOutside)
   }, [])
+
+  // Con el buscador mobile a pantalla completa, la página de atrás no se mueve
+  useEffect(() => {
+    if (!mobileSearchOpen) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    return () => { document.body.style.overflow = previous }
+  }, [mobileSearchOpen])
+
+  function closeMobileSearch() {
+    setMobileSearchOpen(false)
+    ;(document.activeElement as HTMLElement | null)?.blur()
+  }
 
   function goToSearch() {
     const q = query.trim()
@@ -96,7 +97,10 @@ export default function Nav() {
 
   function handleSearchKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
     if (e.key === "Enter") goToSearch()
-    if (e.key === "Escape") setSearchOpen(false)
+    if (e.key === "Escape") {
+      setSearchOpen(false)
+      closeMobileSearch()
+    }
   }
 
   function onSelectResult() {
@@ -117,7 +121,7 @@ export default function Nav() {
 
   return (
     <>
-      <UtilityBar hiddenOnMobile={mobileSearchOpen} />
+      <UtilityBar />
 
       <header className="site-header">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
@@ -158,25 +162,30 @@ export default function Nav() {
             </div>
           </div>
 
-          {/* ── Mobile: fila de búsqueda, siempre visible ── */}
-          <div ref={mobileSearchWrapRef} className="header-search-mobile md:hidden">
-            <SearchField
-              variant="mobile"
-              value={query}
-              onChange={(v) => { setQuery(v); setMobileSearchOpen(true) }}
-              onFocus={() => setMobileSearchOpen(true)}
-              onKeyDown={handleSearchKeyDown}
-              onClear={() => setQuery("")}
-              onSubmit={goToSearch}
-            />
+          {/* ── Mobile: fila de búsqueda, siempre visible; al enfocarla ocupa toda la pantalla ── */}
+          <div ref={mobileSearchWrapRef} className={mobileSearchOpen ? "header-search-mobile header-search-mobile--open md:hidden" : "header-search-mobile md:hidden"}>
+            <div className="header-search-mobile__bar">
+              {mobileSearchOpen && (
+                <button type="button" onClick={closeMobileSearch} aria-label="Cerrar búsqueda" className={iconButtonClasses({ size: "sm", flush: "start" })}>
+                  <ArrowLeft className="icon-md" aria-hidden="true" />
+                </button>
+              )}
+              <SearchField
+                variant="mobile"
+                value={query}
+                onChange={(v) => { setQuery(v); setMobileSearchOpen(true) }}
+                onFocus={() => setMobileSearchOpen(true)}
+                onKeyDown={handleSearchKeyDown}
+                onClear={() => setQuery("")}
+                onSubmit={goToSearch}
+              />
+            </div>
             {mobileSearchOpen && query.trim() && (
               <MobileSearchResults
                 query={query}
                 results={results}
                 onSelect={onSelectResult}
                 onSeeAll={goToSearch}
-                addingId={addingId}
-                onQuickAdd={handleQuickAdd}
               />
             )}
           </div>

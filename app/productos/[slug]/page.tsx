@@ -22,7 +22,7 @@ export default function PDPPage({ params }: { params: { slug: string } }) {
   return (
     <div className="max-w-7xl mx-auto px-4 md:px-6 pt-6 pb-10">
       <Breadcrumb
-        className="mb-6"
+        className="mb-6 breadcrumb-parents-mobile"
         items={[
           ...product.breadcrumb.map((label, i) => ({
             label,

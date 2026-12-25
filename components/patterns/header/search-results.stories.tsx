@@ -19,15 +19,10 @@ export const DropdownEmpty: Story = { args: { query: 'xyz', results: [] } }
 export const Mobile: Story = {
   globals: { viewport: { value: 'mobile1', isRotated: false } },
   parameters: { layout: 'fullscreen' },
-  render: (args) => <MobileSearchResults {...args} addingId={null} onQuickAdd={fn()} />,
-}
-export const MobileAdding: Story = {
-  globals: { viewport: { value: 'mobile1', isRotated: false } },
-  parameters: { layout: 'fullscreen' },
-  render: (args) => <MobileSearchResults {...args} addingId={sampleProducts[0].id} onQuickAdd={fn()} />,
+  render: (args) => <MobileSearchResults {...args} />,
 }
 export const MobileEmpty: Story = {
   globals: { viewport: { value: 'mobile1', isRotated: false } },
   parameters: { layout: 'fullscreen' },
-  render: (args) => <MobileSearchResults {...args} query="xyz" results={[]} addingId={null} onQuickAdd={fn()} />,
+  render: (args) => <MobileSearchResults {...args} query="xyz" results={[]} />,
 }

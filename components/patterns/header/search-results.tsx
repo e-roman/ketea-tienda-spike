@@ -43,13 +43,8 @@ export function SearchResultsDropdown({ query, results, onSelect, onSeeAll }: Se
   )
 }
 
-interface MobileSearchResultsProps extends SearchResultsProps {
-  addingId: string | null
-  onQuickAdd: (product: Product) => void
-}
-
 /** Resultados de búsqueda mobile: panel de pantalla completa bajo la barra de búsqueda. */
-export function MobileSearchResults({ query, results, onSelect, onSeeAll, addingId, onQuickAdd }: MobileSearchResultsProps) {
+export function MobileSearchResults({ query, results, onSelect, onSeeAll }: SearchResultsProps) {
   return (
     <div className="search-panel">
       <div className="search-panel__inner">
@@ -76,15 +71,6 @@ export function MobileSearchResults({ query, results, onSelect, onSeeAll, adding
                         discountPercent={discountPercent}
                       />
                     </Link>
-                    <Button
-                      variant="add-to-cart"
-                      className="search-row__add"
-                      onClick={() => onQuickAdd(p)}
-                      loading={addingId === p.id}
-                      aria-label={`Agregar ${p.name} al carrito`}
-                    >
-                      Agregar
-                    </Button>
                   </div>
                 )
               })}

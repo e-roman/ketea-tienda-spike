@@ -10,6 +10,11 @@
   @media (min-width: 768px) { .header-row-desktop { display: flex; } }
 
   .header-search-mobile { padding-bottom: var(--space-3); }
+  .header-search-mobile__bar { display: flex; align-items: center; gap: var(--space-2); }
+  .header-search-mobile__bar > .search-field { flex: 1 1 0%; }
+  /* Buscando: tapa todo (aviso, logo y categorías) y arranca desde el borde de arriba */
+  .header-search-mobile--open { position: fixed; inset: 0; z-index: var(--layer-mobile-menu); display: flex; flex-direction: column; padding-bottom: 0; background-color: var(--color-surface-default); }
+  .header-search-mobile--open .header-search-mobile__bar { padding: var(--space-3) var(--space-4); border-bottom: var(--border-width-sm) solid var(--color-border-default); }
 
   .header-subnav-row { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); height: var(--space-12); }
   .header-subnav-group { display: flex; align-items: center; gap: var(--space-1); }

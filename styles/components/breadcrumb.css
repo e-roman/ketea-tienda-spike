@@ -4,4 +4,6 @@
   .breadcrumb__link:hover { color: var(--color-text-primary); }
   .breadcrumb__sep { flex-shrink: 0; width: var(--font-size-sm); height: var(--font-size-sm); }
   .breadcrumb__current { color: var(--color-text-primary); }
+  /* Ficha en mobile: sin la página actual ni su separador; el nombre del producto ya es el título de abajo */
+  @media (max-width: 767px) { .breadcrumb-parents-mobile .breadcrumb > :nth-last-child(-n + 2) { display: none; } }
 }
