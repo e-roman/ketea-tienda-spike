@@ -12,14 +12,14 @@ export interface ServiceBlock {
 export function ServiceBlocks({ items }: { items: ServiceBlock[] }) {
   return (
     <section aria-label="Servicios" className="service-blocks">
-      <div className="max-w-7xl mx-auto px-4 md:px-6">
-        <div className="service-blocks__card grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="service-blocks__container max-w-7xl mx-auto md:px-6">
+        <div className="service-blocks__card grid grid-cols-3 gap-2 md:gap-6">
           {items.map((item) => (
             <div key={item.title} className="service-block">
               <Image src={item.image} alt="" width={120} height={120} className="service-block__image" />
               <div>
                 <Heading as="p" size="md" className="service-block__title">{item.title}</Heading>
-                <Text size="sm" tone="secondary">{item.desc}</Text>
+                <Text size="sm" tone="secondary" className="service-block__desc">{item.desc}</Text>
               </div>
             </div>
           ))}

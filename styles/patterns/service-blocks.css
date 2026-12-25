@@ -10,4 +10,14 @@
   .service-block { display: flex; align-items: center; gap: var(--space-4); }
   .service-block__image { flex-shrink: 0; width: var(--space-16); height: var(--space-16); }
   .service-block__title { margin-bottom: var(--space-1); font-weight: var(--font-weight-medium); }
+
+  /* Mobile: los tres en una fila, pegados al hero, sin márgenes y solo con borde inferior; la descripción no entra */
+  @media (max-width: 767px) {
+    .service-blocks { padding-block: 0 var(--space-2); }
+    .service-blocks__card { padding: var(--space-4) var(--space-2); border-width: 0 0 var(--border-width-sm); border-radius: 0; }
+    .service-block { flex-direction: column; justify-content: flex-start; gap: var(--space-2); text-align: center; }
+    .service-block__image { width: var(--space-12); height: var(--space-12); }
+    .service-block .service-block__title { margin-bottom: 0; font-size: var(--font-size-xs); line-height: var(--font-line-height-sm); }
+    .service-block .service-block__desc { display: none; }
+  }
 }

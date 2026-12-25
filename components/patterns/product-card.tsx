@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { Heart } from "lucide-react"
+import { Eye, Heart } from "lucide-react"
 import { useFavorites } from "@/lib/favorites-context"
 import { useQuickView } from "@/lib/quick-view-context"
 import type { Product } from "@/lib/products"
@@ -48,8 +48,9 @@ export default function ProductCard({ product, titleAs: Title = "h3" }: { produc
           <Heart className="icon-md" strokeWidth={1} aria-hidden="true" />
         </button>
 
-        <button type="button" onClick={() => openQuickView(product)} className="product-card__quick">
-          Vista rápida
+        <button type="button" onClick={() => openQuickView(product)} aria-label="Vista rápida" className="product-card__quick">
+          <Eye className="icon-md" strokeWidth={1.5} aria-hidden="true" />
+          <span>Vista rápida</span>
         </button>
       </div>
 
@@ -65,7 +66,12 @@ export default function ProductCard({ product, titleAs: Title = "h3" }: { produc
             previous={discountPercent > 0 ? product.originalPriceX3 : undefined}
             discountPercent={discountPercent}
           />
-          {product.installments && <Text size="sm" weight="medium">{product.installments}</Text>}
+          {product.installments && (
+            <Text size="sm" weight="medium">
+              {product.installments.replace(" sin interés", "")}
+              <span className="product-card__interest"> sin interés</span>
+            </Text>
+          )}
         </div>
 
         <ProductTags product={product} />

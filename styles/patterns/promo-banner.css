@@ -33,12 +33,14 @@
   .promo-banner--lg .promo-banner__image { align-self: center; width: var(--space-56); height: auto; }
   .promo-banner--lg .promo-banner__title { font-size: var(--font-size-2xl); line-height: var(--font-line-height-xl); }
 
-  /* Mobile: lg apila texto arriba e imagen abajo; md sigue en fila pero compacto; sm entra de a dos por fila */
+  /* Mobile: md y lg siguen en fila pero compactos; sm entra de a dos por fila */
   @media (max-width: 767px) {
     .promo-banner { padding: var(--space-4); }
-    .promo-banner--lg { flex-direction: column; height: auto; }
-    .promo-banner--lg .promo-banner__body { gap: var(--space-5); }
-    .promo-banner--lg .promo-banner__image { align-self: center; width: var(--space-40); }
+    .promo-banner--lg { height: auto; min-height: var(--space-40); gap: var(--space-2); }
+    .promo-banner--lg .promo-banner__body { gap: var(--space-4); }
+    .promo-banner--lg .promo-banner__image { width: var(--space-32); }
+    .promo-banner--lg .promo-banner__eyebrow { margin-bottom: var(--space-1); font-size: var(--font-size-sm); line-height: var(--font-line-height-sm); }
+    .promo-banner--lg .promo-banner__title { font-size: var(--font-size-lg); line-height: var(--font-line-height-lg); }
     .promo-banner--md { height: auto; min-height: var(--space-40); gap: var(--space-2); }
     .promo-banner--md .promo-banner__body { gap: var(--space-4); }
     .promo-banner--md .promo-banner__image { width: var(--space-32); }
