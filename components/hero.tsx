@@ -44,9 +44,6 @@ export default function Hero() {
       {/* Content */}
       <div className="hero__content max-w-7xl mx-auto px-4 md:px-6">
         <div className="max-w-xl">
-          <span className="hero__eyebrow">
-            Todo para tu pileta
-          </span>
           <h1 className="hero__title">
             Tu pileta lista<br />para disfrutar<br />todo el año
           </h1>

@@ -44,6 +44,11 @@
   .search-result__name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--font-size-sm); line-height: var(--font-line-height-sm); font-weight: var(--font-weight-semibold); color: var(--color-text-primary); }
   .search-result { gap: var(--space-3); padding-block: var(--space-2); }
   .search-result__body { flex: 1 1 0%; min-width: 0; }
+  /* Sugerencias de categoría, arriba de los productos */
+  .search-categories { margin-bottom: var(--space-3); border-bottom: var(--border-width-sm) solid var(--color-border-default); }
+  .search-category { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--size-control-lg); padding-inline: var(--space-3); border-radius: var(--radius-md); font-size: var(--font-size-sm); line-height: var(--font-line-height-sm); color: var(--color-text-link); }
+  .search-category:hover { background-color: var(--color-surface-subtle); }
+  .search-panel .search-category { padding-inline: 0; }
   .search-row { display: flex; align-items: center; gap: var(--space-3); padding-block: var(--space-3); }
   .search-row__link { flex: 1 1 0%; min-width: 0; }
   .search-row > .product-thumb { align-self: flex-start; }

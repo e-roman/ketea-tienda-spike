@@ -262,6 +262,18 @@ function normalize(s: string) {
   return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
 }
 
+/** Categorías a sugerir en el buscador: primero las que nombra la búsqueda, después las que juntan más resultados. */
+export function suggestCategories(query: string, limit = 2) {
+  const q = normalize(query.trim())
+  if (q.length < 3) return []
+  const matches = searchProducts(query)
+  return CATEGORIES
+    .map((c) => ({ ...c, named: normalize(c.label).includes(q), count: matches.filter((p) => p.categories.includes(c.id)).length }))
+    .filter((c) => c.named || c.count > 0)
+    .sort((a, b) => Number(b.named) - Number(a.named) || b.count - a.count)
+    .slice(0, limit)
+}
+
 export function searchProducts(query: string, limit?: number): Product[] {
   const q = normalize(query.trim())
   if (!q) return []

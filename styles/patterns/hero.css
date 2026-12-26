@@ -25,8 +25,6 @@
       rgb(var(--color-neutral-900-rgb) / 0.05)
     );
   }
-  /* Sin token de letter-spacing: el uppercase espaciado queda como valor local */
-  .hero__eyebrow { display: inline-block; margin-bottom: var(--space-4); font-size: var(--font-size-xs); line-height: var(--font-line-height-xs); font-weight: var(--font-weight-semibold); text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-inverse-muted); }
   .hero__title { margin-bottom: var(--space-5); font: var(--font-weight-semibold) var(--font-size-hero)/var(--font-line-height-hero) var(--font-family-sans); color: var(--color-text-inverse); }
   .hero__text { max-width: calc(var(--space-56) * 2); margin-bottom: var(--space-8); font-size: var(--font-size-md); line-height: var(--font-line-height-lg); color: var(--color-alpha-white-90); }
   @media (min-width: 768px) { .hero__text { font-size: var(--font-size-lg); } }

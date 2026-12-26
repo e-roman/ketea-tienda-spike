@@ -1,5 +1,6 @@
 "use client"
 
+import { toast } from "sonner"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
@@ -33,6 +34,7 @@ export function BuyBox({ product }: { product: Product }) {
     setAdding(true)
     setTimeout(() => {
       for (let i = 0; i < quantity; i++) add(product)
+      toast.success(`${product.shortName} agregado al carrito`)
       setAdding(false)
       setAdded(true)
       setTimeout(() => setAdded(false), 2000)

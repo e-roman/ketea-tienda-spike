@@ -1,12 +1,13 @@
 "use client"
 
 import { useState, useMemo, useEffect, Suspense } from "react"
+import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import { Check, ChevronDown, Search } from "lucide-react"
 import ProductCard, { ProductCardSkeleton } from "@/components/patterns/product-card"
 import BottomSheet from "@/components/bottom-sheet"
 import { FilterSidebar } from "@/components/patterns/filter-sidebar"
-import { Button } from "@/components/ui/button"
+import { Button, buttonClasses } from "@/components/ui/button"
 import { Select } from "@/components/ui/input"
 import { Breadcrumb } from "@/components/ui/breadcrumb"
 import { EmptyState } from "@/components/patterns/empty-state"
@@ -88,6 +89,31 @@ function CatalogContent() {
   const parentNavKey = activeNav ? NAV_PARENT[activeNav] : undefined
   const showBreadcrumbs = !activeQuery.trim() && (activeNav || activeCategory)
 
+  // Sin nada que mostrar aun sin filtros (búsqueda sin coincidencias o categoría vacía): pantalla limpia,
+  // sin columna de filtros ni orden, porque no hay nada que filtrar.
+  if (baseList.length === 0) {
+    const query = activeQuery.trim()
+    return (
+      <div className="page--surface">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 py-10">
+          <EmptyState
+            className="py-20"
+            titleAs="h1"
+            icon={<Search className="icon-xl" aria-hidden="true" />}
+            title={query ? `No encontramos resultados para “${query}”` : "Todavía no hay productos acá"}
+            text={query
+              ? "Revisá que esté bien escrito, probá con una palabra más general (como “robot” o “bomba”) o buscá por marca."
+              : "Explorá el resto del catálogo."}
+          >
+            <Link href="/productos" className={buttonClasses({ size: "md" })}>
+              Ver todos los productos
+            </Link>
+          </EmptyState>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="page--surface">
     <div className="max-w-7xl mx-auto px-4 md:px-6 py-10">
@@ -143,7 +169,7 @@ function CatalogContent() {
               className="py-20"
               icon={<Search className="icon-xl" aria-hidden="true" />}
               title="No encontramos productos"
-              text="Probá con otros filtros o explorá todas las categorías."
+              text="Probá con otros filtros o borralos para ver todo."
             >
               <Button size="md" onClick={() => setFilters(EMPTY_FILTERS)}>
                 Borrar filtros

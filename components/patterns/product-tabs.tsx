@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import { useState } from "react"
-import { Check, Download, FileText, Lightbulb, MessageCircle, Minus, Plus, ShieldCheck, X } from "lucide-react"
+import { Check, ChevronDown, Download, FileText, Lightbulb, MessageCircle, ShieldCheck, X } from "lucide-react"
 import { Tabs } from "@/components/ui/tabs"
 import { getProductDetails, type Faq, type ProductDetails } from "@/lib/product-details"
 import type { Product } from "@/lib/products"
@@ -138,7 +138,7 @@ function FaqList({ faq }: { faq: Faq[] }) {
             <h3>
               <button type="button" onClick={() => setOpen(isOpen ? null : i)} aria-expanded={isOpen} aria-controls={`faq-${i}`} className="ptabs__faq-trigger">
                 {f.q}
-                {isOpen ? <Minus aria-hidden="true" /> : <Plus aria-hidden="true" />}
+                <ChevronDown aria-hidden="true" />
               </button>
             </h3>
             <p id={`faq-${i}`} hidden={!isOpen} className="ptabs__faq-answer">{f.a}</p>

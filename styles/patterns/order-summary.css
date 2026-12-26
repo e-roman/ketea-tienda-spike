@@ -39,4 +39,5 @@
   .drawer-footer__row { display: flex; justify-content: space-between; font-size: var(--font-size-lg); line-height: var(--font-line-height-lg); }
   .drawer-footer__row > span:first-child { font-weight: var(--font-weight-medium); }
   .drawer-footer__row > span:last-child { font-weight: var(--font-weight-semibold); color: var(--color-text-primary); }
+  .drawer-footer__shipping { display: flex; justify-content: space-between; gap: var(--space-3); margin-top: calc(-1 * var(--space-2)); font-size: var(--font-size-sm); line-height: var(--font-line-height-sm); color: var(--color-text-primary); }
 }
