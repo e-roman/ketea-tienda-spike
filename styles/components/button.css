@@ -102,6 +102,9 @@
   .btn--added {
     --btn-bg: var(--color-action-accent-bg); --btn-bg-h: var(--color-action-accent-bg); --btn-bg-a: var(--color-action-accent-bg);
     --btn-fg: var(--color-action-accent-fg);
+    /* outline define su propio color de texto y borde para hover/active: en touch el hover queda pegado y el texto se perdía */
+    --btn-fg-h: var(--color-action-accent-fg); --btn-fg-a: var(--color-action-accent-fg);
+    --btn-bd: var(--color-action-accent-bg);
   }
 
   /* Forma y ancho */
