@@ -8,7 +8,7 @@ export function ProductTags({ product }: { product: Product }) {
   if (!product.freeShipping && !product.pickupToday) return null
   return (
     <div className="product-tags">
-      {product.freeShipping && <span className="product-tag product-tag--success">Envío Grátis</span>}
+      {product.freeShipping && <span className="product-tag product-tag--success">Envío Gratis</span>}
       {product.pickupToday && <span className="product-tag product-tag--success">Retiralo Hoy</span>}
     </div>
   )
